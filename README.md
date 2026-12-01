@@ -1,89 +1,85 @@
-# Policy-Driven OPS Selection (Entropy-Weighted Goal Programming)
+# Order Picking System Selection — Reproducible Synthetic Scenario Study (2026)
 
-This repository accompanies the manuscript:
+Companion repository for:
 
-**“A Policy-Driven Multi-Criteria Goal Programming Framework for Order Picking System Selection”**
+**How Goal Scaling and Budget-Target Design Affect Order Picking System Selection: A Reproducible Four-Alternative Scenario Study**
 
-The goal of this repository is to enable full reproducibility of the computational results reported in the paper, including scenario definitions, policy-driven targets, entropy-based weighting, and the optimisation-based OPS selection procedure.
+## What the study does — and does not do
 
----
+This is a deterministic **synthetic** scenario experiment: 108 warehouse contexts,
+four order picking system (OPS) alternatives per context, and five performance
+criteria (CAPEX, OPEX, picking time, floor area, throughput capacity).
 
-## Repository Structure
+The experiment compares four scoring specifications:
 
-- `data/`
-  - `scenarios.csv` — base scenario definitions (warehouse context factors)
-  - `ops_performance_criteria.csv` — OPS performance dataset (4 OPS alternatives × 5 criteria)
-  - `scenarios_policy_targets.csv` — policy-driven targets (budget class and service-level targets)
+1. Entropy weights with **unscaled** deviations (legacy benchmark; mixed units, not recommended).
+2. Entropy weights with **target-normalized** deviations (primary specification).
+3. Equal weights with target-normalized deviations.
+4. Entropy weights with within-scenario **range-normalized** deviations.
 
-- `code/`
-  - `entropy_weights.py` — Shannon entropy weighting (objective criterion weights)
-  - `policy_gp_solver.py` — policy-driven goal programming (GP) selection logic
-  - `run_experiments.py` — end-to-end runner that reproduces the paper tables
+In addition, each of the 108 contexts is evaluated at LOW, MED, and HIGH
+CAPEX target quantiles with the operating context and other targets fixed.
 
-- `results/`
-  - Generated outputs (CSV) corresponding to the tables reported in the paper.
+The source data have **not** been validated against actual warehouse installations;
+the accessible repository does **not** contain the original scenario generator,
+a field calibration protocol, or performance values for the fifth, fully automated
+OPS category. Accordingly, the results are model-behavior diagnostics, **not**
+claims that any given OPS is universally best.
 
----
+## Current structure
 
-## Data Description (High-Level)
+- `data/scenarios.csv`: 108 synthetic scenario contexts (retained, unmodified).
+- `data/ops_performance_criteria.csv`: 432 synthetic OPS–scenario rows (retained, unmodified).
+- `data/scenarios_policy_targets.csv`: 108 scenario policy targets (retained, unmodified).
+- `analysis/reproduce_2026.py`: **canonical** current reproduction script and regression checks.
+- `analysis/requirements.txt`: current Python requirements.
+- `results/revised_2026/`: machine-generated current paper tables, full decision files, plots and hashes (after successful reproduction).
+- `.github/workflows/reproduce-ops-2026.yml`: repeatable GitHub Actions run and a self-contained anonymized review archive.
+- `code/`: original historical experiment; retained for traceability, not the current research result.
 
-The study evaluates four OPS alternatives:
-- Picker-to-Parts
-- Pick-to-Box
-- Pick-and-Sort
-- Parts-to-Picker
+## Reproduce
 
-Five criteria are used:
-- CAPEX (EUR) — cost (minimise)
-- OPEX (EUR/day) — cost (minimise)
-- Picking time (sec/line) — cost (minimise)
-- Required area (m²) — cost (minimise)
-- Throughput capacity (lines/day) — benefit (maximise)
+From the repository root with Python 3.11:
 
-Policy-driven targets are defined per scenario using:
-- Budget posture (LOW / MED / HIGH) for CAPEX targets
-- Service-level targets for picking time
-- Demand and available space for capacity and area targets
-
-Full modelling details and assumptions are provided in the manuscript.
-
----
-
-## How to Reproduce Results
-
-### Requirements
-- Python 3.9+ recommended
-- Packages: `pandas`, `numpy`
-
-Install dependencies:
 ```bash
-pip install pandas numpy
+python -m pip install -r analysis/requirements.txt
+python analysis/reproduce_2026.py --data-dir data --out-dir results/revised_2026
+```
 
-### Run
-python code/run_experiments.py
+The Python script stops with an AssertionError if the source layout or expected
+deterministic results differ; it does not silently accept new/changed CSVs.
 
-Outputs
+Expected aggregate OPS frequencies in this fixed OPS order
+(Picker-to-Parts, Pick-to-Box, Pick-and-Sort, Parts-to-Picker):
 
-### After running, the following files are generated in results/:
+| Specification | Counts |
+| --- | --- |
+| Raw entropy | 18 / 72 / 18 / 0 |
+| Target-scaled entropy | 0 / 56 / 52 / 0 |
+| Target-scaled equal | 0 / 58 / 50 / 0 |
+| Range-scaled entropy | 0 / 45 / 57 / 6 |
 
-- policy_gp_solutions.csv
-Scenario-level OPS selections and objective values.
+Revised target-scaled selections differ from the raw baseline in 52 of 108 cases.
+Across the three counterfactual CAPEX targets, LOW and HIGH differ for 100 of
+108 contexts. These are **within-dataset counts**, not inferential statistics.
 
-- policy_ops_distribution_overall.csv
-Overall OPS selection distribution (Table 1).
+### Fully self-contained reviewer archive
 
-- policy_ops_distribution_by_budget.csv
-OPS distribution by budget class (Table 2).
+After a successful GitHub Actions run, download the
+`OPS_2026_ANONYMOUS_REPLICATION` artifact under the run's *Artifacts* section.
+The inner ZIP contains all three original input CSVs, the analysis script,
+requirements, complete decision-level output CSVs, source checksums and two
+figures. Upload the downloaded ZIP as a supplementary file if requested by
+the journal. Do **not** give anonymous reviewers a direct link to this
+author-owned private repository; it may compromise double-blind review.
 
-- segmented_entropy_weights_policy.csv
-Entropy weights used for small vs. large order-size regimes.
+### Publication status
 
-### Notes on Reproducibility
+No new Zenodo DOI or public release is asserted by this README. Do not cite
+this repository as a publicly available archive while it remains private.
 
-- The datasets are scenario-based and designed to reflect realistic warehouse operating conditions.
+## License
 
-- Running run_experiments.py regenerates the reported results deterministically from the input CSV files.
-
-License
-
-MIT License.
+MIT for repository software (see `LICENSE`). The source input CSVs are
+scenario-generated examples and must not be represented as observed industrial
+costs or performance figures.

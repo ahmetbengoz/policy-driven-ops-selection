@@ -1,0 +1,38 @@
+name: Reproduce OPS 2026 independent study
+
+on:
+  push:
+    branches: [main, gjes-reproduction-2026]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source data and scripts
+        uses: actions/checkout@v4
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install -r analysis/requirements.txt
+      - name: Compute and test all results
+        run: python analysis/reproduce_2026.py --data-dir data --out-dir results/revised_2026
+      - name: Build anonymous supplementary dataset archive
+        run: |
+          mkdir -p peer_review_replication/data peer_review_replication/scripts peer_review_replication/results
+          cp data/scenarios.csv data/ops_performance_criteria.csv data/scenarios_policy_targets.csv peer_review_replication/data/
+          cp analysis/reproduce_2026.py analysis/requirements.txt peer_review_replication/scripts/
+          cp -R results/revised_2026/. peer_review_replication/results/
+          printf '%s\n' 'Synthetic deterministic scenario experiment; no real-industry calibration and no fully automated fifth OPS.' > peer_review_replication/SCOPE.txt
+          zip -qr OPS_2026_ANONYMOUS_REPLICATION.zip peer_review_replication
+      - name: Upload fully self-contained review archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPS_2026_ANONYMOUS_REPLICATION
+          path: OPS_2026_ANONYMOUS_REPLICATION.zip
+          retention-days: 90

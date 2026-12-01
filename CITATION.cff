@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  If you reuse the scripts or synthetic scenario data, cite the archived
+  version-specific Zenodo DOI when available. Do not invent a DOI.
+type: software
+title: "How Goal Scaling and Budget-Target Design Affect Order Picking System Selection: Reproducible Synthetic Scenario Analysis"
+authors:
+  - family-names: "Bengoz"
+    given-names: "Ahmet"
+repository-code: "https://github.com/ahmetbengoz/policy-driven-ops-selection"
+license: MIT
+version: "2.0.0"
+abstract: >-
+  Reproducible Python scripts, data and outputs for a deterministic
+  four-alternative, 108-scenario synthetic order-picking-system analysis
+  of goal-deviation scaling, weighting and counterfactual CAPEX targets.
+  No empirical field calibration or fully automated fifth alternative
+  is claimed.
+keywords:
+  - order picking systems
+  - goal programming
+  - synthetic scenarios
+  - normalization
+  - sensitivity analysis

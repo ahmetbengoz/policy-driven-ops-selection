@@ -70,13 +70,11 @@ After a successful GitHub Actions run, download the
 The inner ZIP contains all three original input CSVs, the analysis script,
 requirements, complete decision-level output CSVs, source checksums and two
 figures. Upload the downloaded ZIP as a supplementary file if requested by
-the journal. Do **not** give anonymous reviewers a direct link to this
-author-owned private repository; it may compromise double-blind review.
+the journal. Do **not** put a direct link to this author-identified public repository in the anonymous manuscript or its anonymized review supplements; it can compromise double-blind review. Use the complete anonymized supplementary ZIP instead.
 
 ### Publication status
 
-No new Zenodo DOI or public release is asserted by this README. Do not cite
-this repository as a publicly available archive while it remains private.
+The GitHub repository is public. A Zenodo DOI should be cited only after the corresponding release has actually been archived and verified on Zenodo. The repository and any DOI-bearing record contain author-identifying metadata and therefore are not suitable as a link in an anonymous manuscript.
 
 ## License
 

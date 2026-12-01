@@ -1,0 +1,7 @@
+sku_level,space_regime,budget_class,n
+high,relaxed,HIGH,18
+high,tight,MED,18
+low,relaxed,MED,18
+low,tight,LOW,18
+medium,relaxed,MED,18
+medium,tight,MED,18

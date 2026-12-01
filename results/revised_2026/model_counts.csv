@@ -1,0 +1,5 @@
+model,Picker-to-Parts,Pick-to-Box,Pick-and-Sort,Parts-to-Picker
+raw_entropy,18,72,18,0
+target_entropy,0,56,52,0
+target_equal,0,58,50,0
+range_entropy,0,45,57,6

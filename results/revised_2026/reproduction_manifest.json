@@ -1,0 +1,63 @@
+{
+  "input_sha256": {
+    "scenarios.csv": "8444f6532bef13970625dbe18969291812a840ad730b7b514deadf485cfd8107",
+    "ops_performance_criteria.csv": "491f1d2f5197ce0b6ba93d7d0a0b3810f5783e4a2847e7af29d2aee6ba5988a5",
+    "scenarios_policy_targets.csv": "8614c5dd9e6be7de4494b598a6d66e8ca21eddf2514e284de7dd3bde82691fdd"
+  },
+  "scenario_count": 108,
+  "performance_rows": 432,
+  "changed_raw_to_target": 52,
+  "changed_low_to_high_capex": 100,
+  "model_counts": {
+    "raw_entropy": {
+      "Picker-to-Parts": 18,
+      "Pick-to-Box": 72,
+      "Pick-and-Sort": 18,
+      "Parts-to-Picker": 0
+    },
+    "target_entropy": {
+      "Picker-to-Parts": 0,
+      "Pick-to-Box": 56,
+      "Pick-and-Sort": 52,
+      "Parts-to-Picker": 0
+    },
+    "target_equal": {
+      "Picker-to-Parts": 0,
+      "Pick-to-Box": 58,
+      "Pick-and-Sort": 50,
+      "Parts-to-Picker": 0
+    },
+    "range_entropy": {
+      "Picker-to-Parts": 0,
+      "Pick-to-Box": 45,
+      "Pick-and-Sort": 57,
+      "Parts-to-Picker": 6
+    }
+  },
+  "budget_counts": {
+    "LOW": {
+      "Picker-to-Parts": 0,
+      "Pick-to-Box": 104,
+      "Pick-and-Sort": 4,
+      "Parts-to-Picker": 0
+    },
+    "MED": {
+      "Picker-to-Parts": 0,
+      "Pick-to-Box": 58,
+      "Pick-and-Sort": 50,
+      "Parts-to-Picker": 0
+    },
+    "HIGH": {
+      "Picker-to-Parts": 0,
+      "Pick-to-Box": 4,
+      "Pick-and-Sort": 104,
+      "Parts-to-Picker": 0
+    }
+  },
+  "limitations": [
+    "Synthetic performance values have no traceable field calibration",
+    "Only four OPS types observed; fifth fully automated category is not modeled",
+    "Three CAPEX aspiration levels are constructed from the alternatives",
+    "Raw-score model sums deviations with incompatible units"
+  ]
+}
